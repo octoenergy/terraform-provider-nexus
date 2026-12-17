@@ -11,10 +11,10 @@ info:
   x-cortex-slack:
     channels:
     - id: C0853HWRHKL
-      description: '#tech-team-platform-enablement-monitoring - Enablement team alerting channel for monitoring services'
+      description: 'x-monitoring-alerts-channel - #tech-team-platform-enablement-monitoring - Enablement team alerting channel for monitoring services'
       notificationsEnabled: true
     - id: C0853EG15S7
-      description: '#tech-team-platform-enablement - Enablement team channel'
+      description: 'x-requests-channel - #tech-team-platform-enablement - Enablement team channel'
       notificationsEnabled: false
   x-cortex-groups:
     - service
