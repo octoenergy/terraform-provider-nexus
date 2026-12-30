@@ -119,7 +119,7 @@ For testing start a local Docker containers using make
 make start-services
 ```
 
-This will start a Docker and MinIO containers and expose ports 8081 and 9000.
+This will start a Docker and RustFS containers and expose ports 8081 and 9100.
 
 Now start the tests
 
