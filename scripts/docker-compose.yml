@@ -19,11 +19,13 @@ services:
       - "${PWD}/license.lic:/nexus-data/etc/license.lic:ro"
     profiles:
       - pro
-  minio:
-    image: "minio/minio:latest"
+  rustfs:
+    image: "rustfs/rustfs:1.1.0@sha256:2b7ab5b97481d4670de29826b09999ec809ad94e1825cec39642023477742620"
     ports:
-      - "9000:9000"
-    command: "server --address :9000 /data"
+      - "9100:9100"
     environment:
-      - MINIO_ACCESS_KEY=minioadmin
-      - MINIO_SECRET_KEY=minioadmin
+      - RUSTFS_VOLUMES=/data
+      - RUSTFS_ADDRESS=0.0.0.0:9100
+      - RUSTFS_CONSOLE_ENABLE=false
+      - RUSTFS_ACCESS_KEY=rustfsadmin
+      - RUSTFS_SECRET_KEY=rustfsadmin

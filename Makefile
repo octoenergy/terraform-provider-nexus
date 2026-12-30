@@ -8,7 +8,7 @@ GOFLAGS=-mod=vendor
 GOFMT_FILES?=$$(find . -name '*.go' | grep -v vendor)
 
 NEXUS_HOST=$(shell cd ./scripts && ./detect-docker-env-ip.sh)
-MINIO_HOST=$(shell if [ "$(NEXUS_HOST)" = "127.0.0.1" ]; then echo "minio"; else echo "$(NEXUS_HOST)"; fi;)
+S3_HOST=$(shell if [ "$(NEXUS_HOST)" = "127.0.0.1" ]; then echo "rustfs"; else echo "$(NEXUS_HOST)"; fi;)
 NEXUS_PORT=$(shell grep -E "(NEXUS_PORT=)" ./scripts/.env | grep -oE "[0-9]+")
 MINIKUBE_MOUNT_PID=$(word 1,$(shell ps | grep -v grep | grep 'minikube mount' | grep $(PWD)/scripts))
 
@@ -40,9 +40,9 @@ testacc: fmt
 	NEXUS_URL="http://$(NEXUS_HOST):$(NEXUS_PORT)" \
 	NEXUS_USERNAME="admin" \
 	NEXUS_PASSWORD="admin123" \
-	AWS_ACCESS_KEY_ID="minioadmin" \
-	AWS_SECRET_ACCESS_KEY="minioadmin" \
-	AWS_ENDPOINT="http://$(MINIO_HOST):9000" \
+	AWS_ACCESS_KEY_ID="rustfsadmin" \
+	AWS_SECRET_ACCESS_KEY="rustfsadmin" \
+	AWS_ENDPOINT="http://$(S3_HOST):9100" \
 	TF_ACC=1 go test $(TEST) -v $(TESTARGS) -cover -timeout 120m -parallel=4
 
 vet:
