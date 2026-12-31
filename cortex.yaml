@@ -11,10 +11,10 @@ info:
   x-cortex-slack:
     channels:
     - id: C0853HWRHKL
-      description: '#tech-team-platform-enablement-monitoring - Enablement team alerting channel for monitoring services'
+      description: 'x-monitoring-alerts-channel'
       notificationsEnabled: true
     - id: C0853EG15S7
-      description: '#tech-team-platform-enablement - Enablement team channel'
+      description: 'x-requests-channel'
       notificationsEnabled: false
   x-cortex-groups:
     - service
@@ -22,6 +22,14 @@ info:
     - platform
     - platform_experience
     - nexus
+    - no_apm
+    - no_dashboards
+    - no_runbooks
+    - no_aws
+  x-cortex-link:
+    - name: Documentation
+      type: documentation
+      url: https://github.com/octoenergy/terraform-provider-nexus/blob/main/README.md
   x-cortex-owners:
   - name: team-platform-experience
     type: group
