@@ -25,6 +25,7 @@ info:
     - no_apm
     - no_dashboards
     - no_runbooks
+    - no_aws
   x-cortex-link:
     - name: Documentation
       type: documentation
